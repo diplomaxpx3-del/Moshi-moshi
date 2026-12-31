@@ -29,7 +29,8 @@ jobs:
 
       - name: Sign Release APK
         run: |
-          APK_PATH=$(find app/build/outputs/apk/github/release -name "*.apk" | head -n 1)
+                    SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS=$(find "$SDK_ROOT/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)
 
           keytool -genkeypair -v -keystore release.keystore -alias moshi \
             -keyalg RSA -keysize 2048 -validity 10000 \
