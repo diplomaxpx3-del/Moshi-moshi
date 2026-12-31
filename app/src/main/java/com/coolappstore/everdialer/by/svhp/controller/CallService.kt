@@ -98,9 +98,6 @@ class CallService : InCallService() {
         val isExternalConnected = hasBluetooth || hasWired
 
         val audioManager = try { getSystemService(Context.AUDIO_SERVICE) as? AudioManager } catch (_: Throwable) { null }
-        try {
-            audioManager?.mode = AudioManager.MODE_IN_COMMUNICATION
-        } catch (_: Throwable) {}
 
         val btPriorityOnAnswer = prefs.getBoolean(PreferenceManager.KEY_BLUETOOTH_PRIORITY_ANSWER, false)
         if (btPriorityOnAnswer && hasBluetooth) {
