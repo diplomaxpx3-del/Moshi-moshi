@@ -25,7 +25,7 @@ jobs:
       - name: Build Release APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease
+                    ./gradlew assembleGithubRelease -Dkotlin.daemon.jvmargs=-Xmx4g
 
       - name: Sign Release APK
         run: |
